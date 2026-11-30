@@ -1,0 +1,476 @@
+{% load static %}
+<!DOCTYPE html>
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>HOLY GRACE INSTITUTIONS</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&amp;display=swap" rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#135bec",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101622",
+                    },
+                    fontFamily: {
+                        "display": ["Lexend", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <style type="text/tailwindcss">
+        body {
+          font-family: 'Lexend', sans-serif;
+          min-height: max(884px, 100dvh);
+        }
+        .glass-nav {
+          background: rgba(16, 22, 34, 0.8);
+          backdrop-filter: blur(12px);
+          border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+    </style>
+    <style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 transition-colors duration-300">
+    <nav class="fixed top-0 left-0 right-0 z-50 glass-nav">
+        <div class="flex items-center justify-between px-4 py-3">
+            <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-primary text-3xl">school</span>
+                <span class="text-xl font-bold tracking-tight">HOLY GRACE</span>
+            </div>
+            <div class="flex items-center gap-4">
+                {% if user.is_authenticated %}
+                <a class="text-sm font-semibold hover:text-primary transition-colors"
+                    href="{% url 'dashboard' %}">Dashboard</a>
+                <form action="{% url 'logout' %}" method="post" id="logout-form-nav" style="display: none;">{%
+                    csrf_token %}</form>
+                <button onclick="document.getElementById('logout-form-nav').submit();"
+                    class="bg-primary text-white px-4 py-2 rounded-lg text-sm font-bold shadow-lg shadow-primary/20">
+                    Logout
+                </button>
+                {% else %}
+                <a class="text-sm font-semibold hover:text-primary transition-colors" href="{% url 'login' %}">Login</a>
+                <a href="{% url 'signup' %}"
+                    class="bg-primary text-white px-4 py-2 rounded-lg text-sm font-bold shadow-lg shadow-primary/20">
+                    Join
+                </a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <header class="pt-28 pb-16 px-6 relative overflow-hidden">
+        <div class="absolute top-0 right-0 -z-10 w-64 h-64 bg-primary/10 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-0 left-0 -z-10 w-48 h-48 bg-blue-500/10 rounded-full blur-3xl"></div>
+        <div class="max-w-md mx-auto text-center @container">
+            <div
+                class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-medium mb-6">
+                <span class="material-symbols-outlined text-sm">auto_awesome</span>
+                Next-Gen Campus Intelligence
+            </div>
+            <h1 class="text-4xl @[480px]:text-5xl font-black leading-tight tracking-tight mb-6">
+                Empowering <span class="text-primary">Education</span> with AI
+            </h1>
+            <p class="text-slate-600 dark:text-slate-400 text-lg leading-relaxed mb-10">
+                A comprehensive RAG-powered management system for students, faculty, and administrators.
+            </p>
+            <div class="flex flex-col items-center">
+                {% if user.is_authenticated %}
+                <a href="{% url 'dashboard' %}"
+                    class="w-full max-w-[280px] bg-primary text-white h-14 rounded-xl text-lg font-bold shadow-xl shadow-primary/30 flex items-center justify-center gap-2">
+                    Open Dashboard <span class="material-symbols-outlined">space_dashboard</span>
+                </a>
+                {% else %}
+                <a href="{% url 'signup' %}"
+                    class="w-full max-w-[280px] bg-primary text-white h-14 rounded-xl text-lg font-bold shadow-xl shadow-primary/30 flex items-center justify-center gap-2">
+                    Get Started <span class="material-symbols-outlined">arrow_forward</span>
+                </a>
+                {% endif %}
+            </div>
+        </div>
+        <div class="mt-14 rounded-2xl overflow-hidden shadow-2xl border border-white/10 aspect-[16/10] bg-slate-800 relative group"
+            data-alt="Futuristic digital campus visualization with students and AI overlays"
+            style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuA8XGNvBXNSugVqv3AucnW-u4_Ww6vkGWtA4M8iAqgg3nPUwxY07jB00VCin0Ti2kPcLTo_ZzRCKP6gh8uUQkzgMOWDIBreWtSnwY3sSYO_KVfNpmbaYvBqH5sk4dyTuPrqeqiM-y2HrDadpxUHZeRWQQUPB3lTGPq8tSfAtgQZZXlzwdoO2b9Q3iUA_zjxIBpmgElUee0sqylOHUy_zTFLuHpBtTxatLsd7a9wLfwEd3912Gi0YlPRd5A0poZMKX2sLXEqaaRn7BQ'); background-size: cover; background-position: center;">
+            <div class="absolute inset-0 bg-gradient-to-t from-background-dark/80 to-transparent"></div>
+        </div>
+    </header>
+
+    <section id="features" class="py-16 px-6 bg-slate-50 dark:bg-slate-900/50">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl font-bold mb-4">Core Innovation</h2>
+            <p class="text-slate-500 dark:text-slate-400">Transforming institutional efficiency through specialized AI
+                agents.</p>
+        </div>
+        <div class="grid gap-6">
+            <div
+                class="bg-white dark:bg-background-dark p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm group hover:border-primary/50 transition-all">
+                <div
+                    class="w-12 h-12 bg-primary/10 text-primary rounded-xl flex items-center justify-center mb-4 group-hover:bg-primary group-hover:text-white transition-all">
+                    <span class="material-symbols-outlined">chat_bubble</span>
+                </div>
+                <h3 class="text-xl font-bold mb-2">AI Academic Chatbot</h3>
+                <p class="text-slate-600 dark:text-slate-400 text-sm leading-normal">
+                    Instant, context-aware support using RAG (Retrieval Augmented Generation) to answer academic and
+                    administrative queries.
+                </p>
+            </div>
+            <div
+                class="bg-white dark:bg-background-dark p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm group hover:border-primary/50 transition-all">
+                <div
+                    class="w-12 h-12 bg-primary/10 text-primary rounded-xl flex items-center justify-center mb-4 group-hover:bg-primary group-hover:text-white transition-all">
+                    <span class="material-symbols-outlined">admin_panel_settings</span>
+                </div>
+                <h3 class="text-xl font-bold mb-2">Streamlined Admin</h3>
+                <p class="text-slate-600 dark:text-slate-400 text-sm leading-normal">
+                    Centralize records, automate complex scheduling, and manage institutional resources with unified
+                    analytics.
+                </p>
+            </div>
+            <div
+                class="bg-white dark:bg-background-dark p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm group hover:border-primary/50 transition-all">
+                <div
+                    class="w-12 h-12 bg-primary/10 text-primary rounded-xl flex items-center justify-center mb-4 group-hover:bg-primary group-hover:text-white transition-all">
+                    <span class="material-symbols-outlined">work</span>
+                </div>
+                <h3 class="text-xl font-bold mb-2">Career &amp; Placement</h3>
+                <p class="text-slate-600 dark:text-slate-400 text-sm leading-normal">
+                    AI-driven resume matching, skill gap analysis, and end-to-end placement workflow tracking for
+                    students.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="py-16 px-6">
+        <div class="mb-10">
+            <h2 class="text-3xl font-bold mb-3">Tailored Experience</h2>
+            <p class="text-slate-500 dark:text-slate-400">One platform, distinct portals for every campus member.</p>
+        </div>
+        <div class="space-y-4">
+            <div class="flex items-center gap-4 p-4 rounded-xl bg-primary/5 border border-primary/10">
+                <div class="size-14 rounded-full bg-primary/20 flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-primary text-2xl">person</span>
+                </div>
+                <div class="flex-1">
+                    <h4 class="font-bold">For Students</h4>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">Course info, grades, and 24/7 AI tutor
+                        support.</p>
+                </div>
+                <span class="material-symbols-outlined text-slate-400">chevron_right</span>
+            </div>
+            <div class="flex items-center gap-4 p-4 rounded-xl bg-primary/5 border border-primary/10">
+                <div class="size-14 rounded-full bg-primary/20 flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-primary text-2xl">co_present</span>
+                </div>
+                <div class="flex-1">
+                    <h4 class="font-bold">For Faculty</h4>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">Attendance, automated grading, and research
+                        tools.</p>
+                </div>
+                <span class="material-symbols-outlined text-slate-400">chevron_right</span>
+            </div>
+            <div class="flex items-center gap-4 p-4 rounded-xl bg-primary/5 border border-primary/10">
+                <div class="size-14 rounded-full bg-primary/20 flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-primary text-2xl">monitoring</span>
+                </div>
+                <div class="flex-1">
+                    <h4 class="font-bold">For Admin</h4>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">Global analytics, financial oversight, and
+                        policy automation.</p>
+                </div>
+                <span class="material-symbols-outlined text-slate-400">chevron_right</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-12 bg-primary dark:bg-primary px-6 text-white rounded-t-3xl">
+        <div class="grid grid-cols-2 gap-8 text-center">
+            <div>
+                <div class="text-3xl font-black mb-1">98%</div>
+                <p class="text-white/70 text-sm">Response Accuracy</p>
+            </div>
+            <div>
+                <div class="text-3xl font-black mb-1">45%</div>
+                <p class="text-white/70 text-sm">Admin Work Reduction</p>
+            </div>
+            <div>
+                <div class="text-3xl font-black mb-1">200+</div>
+                <p class="text-white/70 text-sm">Institutions</p>
+            </div>
+            <div>
+                <div class="text-3xl font-black mb-1">10M+</div>
+                <p class="text-white/70 text-sm">Queries Handled</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 px-6 text-center bg-slate-100 dark:bg-slate-900">
+        <h2 class="text-3xl font-bold mb-6">Ready to innovate?</h2>
+        <p class="text-slate-500 dark:text-slate-400 mb-10">Join the waitlist for the fall intake and transform your
+            campus experience.</p>
+        <div class="space-y-4 max-w-sm mx-auto">
+            <input
+                class="w-full h-14 bg-white dark:bg-background-dark border border-slate-200 dark:border-slate-800 rounded-xl px-4 focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all"
+                placeholder="Enter institution email" type="email" />
+            {% if user.is_authenticated %}
+            <a href="{% url 'dashboard' %}"
+                class="w-full bg-primary text-white h-14 rounded-xl flex items-center justify-center text-lg font-bold shadow-xl shadow-primary/30">
+                Go to Dashboard
+            </a>
+            {% else %}
+            <a href="{% url 'signup' %}"
+                class="w-full bg-primary text-white h-14 rounded-xl flex items-center justify-center text-lg font-bold shadow-xl shadow-primary/30">
+                Claim Early Access
+            </a>
+            {% endif %}
+        </div>
+    </section>
+
+    <footer class="pb-32 pt-16 px-6 bg-white dark:bg-background-dark border-t border-slate-200 dark:border-slate-800">
+        <div class="flex flex-col items-center gap-6">
+            <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-primary text-3xl">school</span>
+                <span class="text-2xl font-bold tracking-tight">EduPulse</span>
+            </div>
+            <div class="flex gap-8 text-slate-500 dark:text-slate-400 text-sm">
+                <a href="#">Security</a>
+                <a href="#">Privacy</a>
+                <a href="#">Contact</a>
+            </div>
+            <p class="text-xs text-slate-400 dark:text-slate-600 mt-4">
+                © 2024 EduPulse CMS. Powered by Enterprise RAG.
+            </p>
+        </div>
+    </footer>
+
+    <div
+        class="fixed bottom-0 left-0 right-0 z-50 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl border-t border-slate-200 dark:border-slate-800 pb-8 pt-2">
+        <div class="flex justify-around items-center px-4">
+            <a class="flex flex-col items-center gap-1 text-primary" href="{% url 'landing' %}">
+                <span class="material-symbols-outlined text-[28px] fill-1">home</span>
+                <span class="text-[10px] font-bold">Home</span>
+            </a>
+            <a class="flex flex-col items-center gap-1 text-slate-400" href="#features">
+                <span class="material-symbols-outlined text-[28px]">stars</span>
+                <span class="text-[10px] font-medium">Features</span>
+            </a>
+            <a class="flex flex-col items-center gap-1 text-slate-400" href="#about">
+                <span class="material-symbols-outlined text-[28px]">info</span>
+                <span class="text-[10px] font-medium">About</span>
+            </a>
+            {% if user.is_authenticated %}
+            <a class="flex flex-col items-center gap-1 text-slate-400" href="{% url 'dashboard' %}">
+                <span class="material-symbols-outlined text-[28px]">space_dashboard</span>
+                <span class="text-[10px] font-medium">Dashboard</span>
+            </a>
+            {% else %}
+            <a class="flex flex-col items-center gap-1 text-slate-400" href="{% url 'login' %}">
+                <span class="material-symbols-outlined text-[28px]">login</span>
+                <span class="text-[10px] font-medium">Login</span>
+            </a>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Custom College Chatbot -->
+    <div class="fixed bottom-24 right-6 z-[60]">
+        <!-- Chat Button -->
+        <button id="chatbot-toggle"
+            class="size-16 bg-primary text-white rounded-full shadow-2xl flex items-center justify-center hover:scale-110 active:scale-95 transition-all group relative">
+            <span class="material-symbols-outlined text-3xl group-hover:rotate-12 transition-transform">smart_toy</span>
+            <div
+                class="absolute -top-1 -right-1 size-4 bg-emerald-500 border-2 border-white dark:border-slate-900 rounded-full animate-pulse">
+            </div>
+        </button>
+
+        <!-- Chat Window -->
+        <div id="chatbot-window"
+            class="absolute bottom-20 right-0 w-[90vw] max-w-[400px] h-[610px] bg-white/95 dark:bg-slate-900/95 backdrop-blur-2xl rounded-[2.5rem] shadow-2xl border border-slate-200 dark:border-slate-800 flex flex-col overflow-hidden transition-all duration-500 translate-y-10 opacity-0 pointer-events-none scale-95 origin-bottom-right">
+
+            <!-- Header -->
+            <div class="p-6 bg-primary text-white flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="size-12 rounded-2xl bg-white/20 flex items-center justify-center backdrop-blur-md">
+                        <span class="material-symbols-outlined">school</span>
+                    </div>
+                    <div>
+                        <h4 class="font-black leading-none text-lg">HGAE Assistant</h4>
+                        <p class="text-[10px] text-white/70 uppercase tracking-widest mt-1 font-bold">College Support AI
+                        </p>
+                    </div>
+                </div>
+                <button id="chatbot-close" class="hover:bg-white/10 p-2 rounded-xl transition-colors">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+
+            <!-- Messages Container -->
+            <div id="chatbot-messages" class="flex-1 overflow-y-auto p-6 space-y-4 scroll-smooth">
+                <!-- Bot Welcome Message -->
+                <div class="flex gap-3 animate-fade-in">
+                    <div class="size-8 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0">
+                        <span class="material-symbols-outlined text-sm">robot_2</span>
+                    </div>
+                    <div
+                        class="bg-slate-100 dark:bg-slate-800 p-4 rounded-2xl rounded-tl-none text-sm font-medium leading-relaxed dark:text-white">
+                        Namaste! I'm the HGAE assistant. I can answer your questions about **Holy Grace Academy of Engineering
+                        College**. How can I help you today?
+                    </div>
+                </div>
+            </div>
+
+            <!-- Input Area -->
+            <div class="p-6 border-t border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/50">
+                <form id="chatbot-form" class="flex gap-2">
+                    <input type="text" id="chatbot-input"
+                        class="flex-1 bg-white dark:bg-slate-800 border-none rounded-2xl px-5 py-4 text-sm font-medium focus:ring-2 focus:ring-primary outline-none shadow-sm dark:text-white"
+                        placeholder="Ask about courses, fees, etc..." autocomplete="off" />
+                    <button type="submit"
+                        class="size-12 bg-primary text-white rounded-2xl flex items-center justify-center shadow-lg shadow-primary/20 hover:scale-105 active:scale-95 transition-all">
+                        <span class="material-symbols-outlined">send</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const chatToggle = document.getElementById('chatbot-toggle');
+        const chatWindow = document.getElementById('chatbot-window');
+        const chatClose = document.getElementById('chatbot-close');
+        const chatForm = document.getElementById('chatbot-form');
+        const chatInput = document.getElementById('chatbot-input');
+        const chatMessages = document.getElementById('chatbot-messages');
+
+        let isOpen = false;
+
+        function toggleChat() {
+            isOpen = !isOpen;
+            if (isOpen) {
+                chatWindow.classList.remove('translate-y-10', 'opacity-0', 'pointer-events-none', 'scale-95');
+                chatToggle.classList.add('scale-0');
+            } else {
+                chatWindow.classList.add('translate-y-10', 'opacity-0', 'pointer-events-none', 'scale-95');
+                chatToggle.classList.remove('scale-0');
+            }
+        }
+
+        chatToggle.addEventListener('click', toggleChat);
+        chatClose.addEventListener('click', toggleChat);
+
+        function appendMessage(message, isUser = false) {
+            const wrapper = document.createElement('div');
+            wrapper.className = `flex gap-3 ${isUser ? 'flex-row-reverse' : ''} animate-fade-in`;
+
+            const icon = isUser ? 'person' : 'robot_2';
+            const iconBg = isUser ? 'bg-primary' : 'bg-primary/10';
+            const iconText = isUser ? 'text-white' : 'text-primary';
+            const bubbleBg = isUser ? 'bg-primary text-white shadow-lg shadow-primary/20' : 'bg-slate-100 dark:bg-slate-800 dark:text-white';
+            const roundClass = isUser ? 'rounded-tr-none' : 'rounded-tl-none';
+
+            // Simple formatting for bold and newlines
+            const formattedMessage = message.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>');
+
+            wrapper.innerHTML = `
+                <div class="size-8 rounded-lg ${iconBg} ${iconText} flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-sm">${icon}</span>
+                </div>
+                <div class="${bubbleBg} p-4 rounded-2xl ${roundClass} text-sm font-medium leading-relaxed max-w-[80%]">
+                    ${formattedMessage}
+                </div>
+            `;
+
+            chatMessages.appendChild(wrapper);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function appendTyping() {
+            const id = 'typing-' + Date.now();
+            const wrapper = document.createElement('div');
+            wrapper.id = id;
+            wrapper.className = 'flex gap-3 animate-fade-in';
+            wrapper.innerHTML = `
+                <div class="size-8 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-sm">robot_2</span>
+                </div>
+                <div class="bg-slate-100 dark:bg-slate-800 p-4 rounded-2xl rounded-tl-none flex gap-1 items-center">
+                    <div class="size-1.5 bg-slate-400 rounded-full animate-bounce"></div>
+                    <div class="size-1.5 bg-slate-400 rounded-full animate-bounce [animation-delay:0.2s]"></div>
+                    <div class="size-1.5 bg-slate-400 rounded-full animate-bounce [animation-delay:0.4s]"></div>
+                </div>
+            `;
+            chatMessages.appendChild(wrapper);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+            return id;
+        }
+
+        chatForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const message = chatInput.value.trim();
+            if (!message) return;
+
+            chatInput.value = '';
+            appendMessage(message, true);
+
+            const typingId = appendTyping();
+
+            try {
+                const response = await fetch('/chatbot/', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ message: message })
+                });
+                const data = await response.json();
+
+                document.getElementById(typingId).remove();
+
+                if (data.status === 'success') {
+                    appendMessage(data.message);
+                } else {
+                    appendMessage("Sorry, I encountered an error. Please try again later.");
+                }
+            } catch (err) {
+                const loader = document.getElementById(typingId);
+                if (loader) loader.remove();
+                appendMessage("Failed to connect to the server.");
+            }
+        });
+    </script>
+
+    <style>
+        @keyframes fade-in {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-in {
+            animation: fade-in 0.4s ease-out forwards;
+        }
+    </style>
+</body>
+
+</html>
